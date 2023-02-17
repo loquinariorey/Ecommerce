@@ -14,6 +14,7 @@ const handler = async (req, res) => {
     user: user._id,
   });
   const order = await newOrder.save();
+  await db.disconnect();
   res.status(201).send(order);
 };
 
